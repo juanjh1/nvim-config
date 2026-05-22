@@ -16,7 +16,7 @@ vim.g.loaded_matchparen = 1
 vim.opt.number          = true
 vim.opt.relativenumber  = true
 vim.opt.cursorline      = true
-vim.opt.cursorlineopt   = "number" -- Solo colorear el número, no toda la línea (evita lag)
+vim.opt.cursorlineopt   = "number"
 vim.opt.cursorcolumn    = false
 vim.opt.termguicolors   = true
 vim.opt.signcolumn      = "yes:2"
@@ -26,7 +26,7 @@ vim.opt.breakindent     = true
 vim.opt.guicursor:append("a:blinkon0")
 
 -- Comportamiento
-vim.opt.clipboard       = "unnamedplus" -- Sincronización con el portapapeles de Windows
+vim.opt.clipboard       = "unnamedplus"
 vim.opt.scrolloff       = 3
 vim.opt.sidescrolloff   = 3
 vim.opt.splitright      = true
@@ -136,34 +136,34 @@ require("lazy").setup("plugins", {
     },
 })
 
--- Global keybindings
+
 local opts = { noremap = true, silent = true }
 
--- Mejor navegación con j/k
+
 vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { noremap = true, expr = true })
 vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { noremap = true, expr = true })
 
--- Edición rápida
+
 vim.keymap.set('n', '<leader>w', "<cmd>w<CR>", opts)
 vim.keymap.set('n', '<leader>q', "<cmd>q<CR>", opts)
 
--- Borrar sin cambiar registro
+
 vim.keymap.set('n', 'x', '"_x', opts)
 vim.keymap.set('n', 'X', '"_X', opts)
 
--- Mantener registro al pegar en visual
+
 vim.keymap.set('x', 'p', '"_dP', opts)
 
--- Duplicar línea
+
 vim.keymap.set('n', '<C-d>', '<cmd>normal! yyp<CR>', opts)
 
--- Navegar entre windows
+
 vim.keymap.set('n', '<C-h>', '<C-w>h', opts)
 vim.keymap.set('n', '<C-j>', '<C-w>j', opts)
 vim.keymap.set('n', '<C-k>', '<C-w>k', opts)
 vim.keymap.set('n', '<C-l>', '<C-w>l', opts)
 
--- Resize windows
+
 vim.keymap.set('n', '<C-Up>', '<cmd>resize +2<CR>', opts)
 vim.keymap.set('n', '<C-Down>', '<cmd>resize -2<CR>', opts)
 vim.keymap.set('n', '<C-Left>', '<cmd>vertical resize -2<CR>', opts)
@@ -192,7 +192,7 @@ vim.diagnostic.config({
         prefix = "",
     }
 })
--- Force line numbers and relative numbers for standard buffers
+
 local excluded_ft = { alpha = true, oil = true, toggleterm = true, lazy = true, mason = true }
 local perf_insert_group = vim.api.nvim_create_augroup("PerfInsert", { clear = true })
 
