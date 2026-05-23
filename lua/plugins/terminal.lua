@@ -22,7 +22,7 @@ return {
       persist_size = true,
       direction = "horizontal",
       close_on_exit = true,
-      shell = "pwsh",
+      shell = "zsh",
       float_opts = {
         border = "curved",
         winblend = 0,

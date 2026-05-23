@@ -128,7 +128,6 @@ require("lazy").setup("plugins", {
                 "spellfile_plugin",
                 "editorconfig",
                 "man",
-                "osc52",
                 "rplugin",
                 "spellfile",
             },
